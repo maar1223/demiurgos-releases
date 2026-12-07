@@ -1,36 +1,36 @@
 {
-  "version": "0.15.0-beta.7",
+  "version": "0.15.0-beta.8",
   "artifacts": {
     "linux-aarch64": {
-      "artifact": "demiurgos-app-0.15.0-beta.7-linux-aarch64.tar.gz",
+      "artifact": "demiurgos-app-0.15.0-beta.8-linux-aarch64.tar.gz",
       "format": "tar.gz",
-      "sha256": "4201f969d8ed7c90f92dabdfa0eb6828eff84127983105ba045f70741f0f59aa"
+      "sha256": "23f42c4137d070b065193ef6da16b4f5c1ea078cbc44eea6f02dafd85190777c"
     },
     "linux-x86_64": {
-      "artifact": "demiurgos-app-0.15.0-beta.7-linux-x86_64.tar.gz",
+      "artifact": "demiurgos-app-0.15.0-beta.8-linux-x86_64.tar.gz",
       "format": "tar.gz",
-      "sha256": "591aec6db8e53eff3677c13a26c5b341f4f0d53baa85abf7b60978854015fab3"
+      "sha256": "f5e7b3d2b61372564a9bac9e06a382e54f780ee0c0102d2f74731b14355e705d"
     },
     "macos-arm64": {
-      "artifact": "demiurgos-app-0.15.0-beta.7-macos-arm64.tar.gz",
+      "artifact": "demiurgos-app-0.15.0-beta.8-macos-arm64.tar.gz",
       "format": "tar.gz",
-      "sha256": "9afa232f1ef8b3ff87274a3f11b29272bb95830d9b6a00d6f1108354d5a9c478"
+      "sha256": "9401dcc9a20d0ad8d946f0dab2d70566fd8778d4effbf122a0a831575980db27"
     },
     "windows-amd64": {
+      "artifact": "demiurgos-app-0.15.0-beta.8-windows-amd64.zip",
       "format": "zip",
-      "artifact": "demiurgos-app-0.15.0-beta.7-windows-amd64.zip",
-      "sha256": "3f1afdfdefef537771d224dddbb3e74069a6c99e04852cb98564498aa8f95765"
+      "sha256": "b1071f05d2eab0b75220102d10742457b146ab7a641f06dcefa89106d84d7329"
     }
   },
   "floors": {
+    "linux": "glibc >= 2.28 (x86_64 / aarch64)",
     "macos": ">= 13 arm64 (Apple Silicon)",
-    "windows": "10/11 x86_64",
-    "linux": "glibc >= 2.28 (x86_64 / aarch64)"
+    "windows": "10/11 x86_64"
   },
-  "posix": "demiurgos-app-0.15.0-beta.7-linux-x86_64.tar.gz",
-  "windows": "demiurgos-app-0.15.0-beta.7-windows-amd64.zip",
+  "posix": "demiurgos-app-0.15.0-beta.8-linux-x86_64.tar.gz",
+  "windows": "demiurgos-app-0.15.0-beta.8-windows-amd64.zip",
   "sha256": {
-    "posix": "591aec6db8e53eff3677c13a26c5b341f4f0d53baa85abf7b60978854015fab3",
-    "windows": "3f1afdfdefef537771d224dddbb3e74069a6c99e04852cb98564498aa8f95765"
+    "posix": "f5e7b3d2b61372564a9bac9e06a382e54f780ee0c0102d2f74731b14355e705d",
+    "windows": "b1071f05d2eab0b75220102d10742457b146ab7a641f06dcefa89106d84d7329"
   }
 }
