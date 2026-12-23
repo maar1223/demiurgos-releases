@@ -1,36 +1,36 @@
 {
-  "version": "0.16.0-beta.2",
+  "version": "0.16.0",
   "artifacts": {
     "linux-aarch64": {
-      "artifact": "demiurgos-app-0.16.0-beta.2-linux-aarch64.tar.gz",
+      "artifact": "demiurgos-app-0.16.0-linux-aarch64.tar.gz",
       "format": "tar.gz",
-      "sha256": "2b72ccb11ad4f6a0fb23b3dc24b03e39454229501414b6e65c6d4564cfb78a55"
+      "sha256": "a326769f1df040783dbbe139a93c8edfe0d4c076585253f2a758e2ccb94edbdb"
     },
     "linux-x86_64": {
-      "artifact": "demiurgos-app-0.16.0-beta.2-linux-x86_64.tar.gz",
+      "artifact": "demiurgos-app-0.16.0-linux-x86_64.tar.gz",
       "format": "tar.gz",
-      "sha256": "96cc6d918f5fc5c3d657cb22c0e5acc025b1fb3d1beb630b4da88b80c56fa91c"
+      "sha256": "4bf9fe12b09e0c2dadfcddc9aacfdc1d190b5828e3f456bb1ddc6d22bfd39753"
     },
     "macos-arm64": {
-      "artifact": "demiurgos-app-0.16.0-beta.2-macos-arm64.tar.gz",
+      "artifact": "demiurgos-app-0.16.0-macos-arm64.tar.gz",
       "format": "tar.gz",
-      "sha256": "7edbad9f28529426ea75cad41d3f4f636173a62174d2bcb21033647b138f5f91"
+      "sha256": "9488b920a12784ba6e467853e454647f26e9e4a0f9eeb427264465e5bde0e086"
     },
     "windows-amd64": {
-      "sha256": "3568b0bbc7273df78a03fd904f9eb7da5b9092993db9c4867784fa3488c4a0b8",
-      "format": "zip",
-      "artifact": "demiurgos-app-0.16.0-beta.2-windows-amd64.zip"
+      "sha256": "cd4f9b78d2dd129d69a583e630aa90452cf5ad9fd864fe0d8095b64ea3167d3f",
+      "artifact": "demiurgos-app-0.16.0-windows-amd64.zip",
+      "format": "zip"
     }
   },
   "floors": {
+    "windows": "10/11 x86_64",
     "linux": "glibc >= 2.28 (x86_64 / aarch64)",
-    "macos": ">= 13 arm64 (Apple Silicon)",
-    "windows": "10/11 x86_64"
+    "macos": ">= 13 arm64 (Apple Silicon)"
   },
-  "posix": "demiurgos-app-0.16.0-beta.2-linux-x86_64.tar.gz",
-  "windows": "demiurgos-app-0.16.0-beta.2-windows-amd64.zip",
+  "posix": "demiurgos-app-0.16.0-linux-x86_64.tar.gz",
+  "windows": "demiurgos-app-0.16.0-windows-amd64.zip",
   "sha256": {
-    "posix": "96cc6d918f5fc5c3d657cb22c0e5acc025b1fb3d1beb630b4da88b80c56fa91c",
-    "windows": "3568b0bbc7273df78a03fd904f9eb7da5b9092993db9c4867784fa3488c4a0b8"
+    "posix": "4bf9fe12b09e0c2dadfcddc9aacfdc1d190b5828e3f456bb1ddc6d22bfd39753",
+    "windows": "cd4f9b78d2dd129d69a583e630aa90452cf5ad9fd864fe0d8095b64ea3167d3f"
   }
 }
