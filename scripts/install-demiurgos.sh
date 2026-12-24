@@ -620,9 +620,100 @@ install_entrypoint() {
     printf '%s\n' "$bin/demiurgos"
 }
 
+# Legacy pre-2026-12-10 installs left a lowercase `demiurgos.desktop` next to
+# the new `Demiurgos.desktop`: on case-sensitive filesystems that is a second
+# desktop icon. Remove ONLY that exact legacy product entry (never an unrelated
+# file, and never on a case-insensitive filesystem where the glob returns the
+# canonical `Demiurgos.desktop` name).
+remove_legacy_desktop_entry() {
+    local dir="$1" entry base
+    [ -d "$dir" ] || return 0
+    for entry in "$dir"/*; do
+        [ -e "$entry" ] || continue
+        base="$(basename "$entry")"
+        [ "$base" = "demiurgos.desktop" ] || continue
+        if grep -q '^Name=Demiurgos$' "$entry" 2>/dev/null \
+            && grep -q 'start-demiurgos\|/bin/demiurgos\|scripts/demiurgos' "$entry" 2>/dev/null; then
+            rm -f "$entry" 2>/dev/null || true
+        fi
+    done
+}
+
+# macOS does not read freedesktop .desktop entries. The equivalent is a
+# minimal .app bundle in ~/Applications plus a Finder symlink on ~/Desktop.
+# macOS has no applications menu of its own; ~/Applications is indexed by
+# Launchpad/Spotlight and the Desktop symlink is the visible shortcut.
+# Both writers (`install-demiurgos.sh` and `start-demiurgos.sh install`) emit
+# the same bundle and alias.
+macos_app_bundle_dir() {
+    printf '%s\n' "$HOME/Applications/Demiurgos.app"
+}
+
+install_macos_app_bundle() {
+    local entry="$1" bundle contents macos version entry_q
+    bundle="$(macos_app_bundle_dir)"
+    contents="$bundle/Contents"
+    macos="$contents/MacOS"
+    mkdir -p "$macos" 2>/dev/null || return 1
+    version="$(printf '%s' "${DEMIURGOS_APP_VERSION:-1.0}" | tr -cd 'A-Za-z0-9._-')"
+    [ -n "$version" ] || version="1.0"
+    cat > "$contents/Info.plist" <<EOF || return 1
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleName</key><string>Demiurgos</string>
+    <key>CFBundleDisplayName</key><string>Demiurgos</string>
+    <key>CFBundleIdentifier</key><string>dev.demiurgos.launcher</string>
+    <key>CFBundlePackageType</key><string>APPL</string>
+    <key>CFBundleExecutable</key><string>Demiurgos</string>
+    <key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
+    <key>CFBundleVersion</key><string>1</string>
+    <key>CFBundleShortVersionString</key><string>${version}</string>
+    <key>LSMinimumSystemVersion</key><string>13.0</string>
+    <key>NSHighResolutionCapable</key><true/>
+</dict>
+</plist>
+EOF
+    entry_q="$(printf '%q' "$entry")"
+    {
+        printf '%s\n' '#!/bin/bash'
+        printf 'exec %s start\n' "$entry_q"
+    } > "$macos/Demiurgos" || return 1
+    chmod 0755 "$macos/Demiurgos" 2>/dev/null || true
+    return 0
+}
+
+install_macos_desktop_link() {
+    local bundle desktop link
+    bundle="$(macos_app_bundle_dir)"
+    desktop="$HOME/Desktop"
+    [ -d "$desktop" ] || return 1
+    link="$desktop/Demiurgos.app"
+    if [ -L "$link" ] || [ -f "$link" ]; then
+        rm -f "$link" 2>/dev/null || true
+    fi
+    if [ -e "$link" ] || [ -L "$link" ]; then
+        return 1
+    fi
+    ln -s "$bundle" "$link" 2>/dev/null || return 1
+    return 0
+}
+
 install_desktop_entry() {
     local app_root="$INSTALL_ROOT/current" template menu_dir entry
-    [ "$OS" = "Linux" ] || return 0
+    case "$OS" in
+        Darwin)
+            entry="$(install_entrypoint || printf '%s' "$app_root/scripts/start-demiurgos.sh")"
+            if install_macos_app_bundle "$entry"; then
+                printf 'install-demiurgos: macOS app bundle at %s\n' "$(macos_app_bundle_dir)" >&2
+            else
+                warn "cannot write the macOS app bundle; skipped"
+            fi
+            return 0 ;;
+        Linux) ;;
+        *) return 0 ;;
+    esac
     template="$app_root/$DESKTOP_TEMPLATE_REL"
     if [ ! -f "$template" ]; then
         warn "no $DESKTOP_TEMPLATE_REL in the payload; the applications menu entry is skipped"
@@ -631,6 +722,11 @@ install_desktop_entry() {
     menu_dir="$(applications_dir)"
     mkdir -p "$menu_dir" 2>/dev/null \
         || { warn "cannot create $menu_dir; the applications menu entry is skipped"; return 0; }
+    # Remove the legacy lowercase entry BEFORE writing the new one: on a
+    # case-insensitive filesystem the redirect below would otherwise overwrite
+    # that same file (stored lowercase) and the cleanup would delete the fresh
+    # entry.
+    remove_legacy_desktop_entry "$menu_dir"
     entry="$(install_entrypoint || printf '%s' "$app_root/scripts/start-demiurgos.sh")"
     sed -e "s|@PROJECT_ROOT@|$app_root|g" -e "s|@LAUNCHER_ENTRY@|$entry|g" \
         "$template" > "$menu_dir/Demiurgos.desktop" 2>/dev/null \
@@ -658,7 +754,26 @@ install_desktop_icon() {
     # greet the user with "Untrusted application launcher"; the copy happens
     # even when the trust marking is unavailable.
     local app_root="$INSTALL_ROOT/current" template desktop_dir target entry
-    [ "$OS" = "Linux" ] || return 0
+    case "$OS" in
+        Darwin)
+            entry="$(install_entrypoint || printf '%s' "$app_root/scripts/start-demiurgos.sh")"
+            if ! install_macos_app_bundle "$entry"; then
+                warn "cannot write the macOS app bundle; skipped the desktop shortcut"
+                return 0
+            fi
+            if [ ! -d "$HOME/Desktop" ]; then
+                warn "no Desktop folder ($HOME/Desktop); the desktop icon is skipped"
+                return 0
+            fi
+            if install_macos_desktop_link; then
+                printf 'install-demiurgos: desktop shortcut at %s/Desktop/Demiurgos.app\n' "$HOME" >&2
+            else
+                warn "cannot write the desktop shortcut; skipped"
+            fi
+            return 0 ;;
+        Linux) ;;
+        *) return 0 ;;
+    esac
     template="$app_root/$DESKTOP_TEMPLATE_REL"
     if [ ! -f "$template" ]; then
         warn "no $DESKTOP_TEMPLATE_REL in the payload; the desktop icon is skipped"
@@ -669,6 +784,10 @@ install_desktop_icon() {
         || { warn "no Desktop folder ($desktop_dir); the desktop icon is skipped"; return 0; }
     entry="$(install_entrypoint || printf '%s' "$app_root/scripts/start-demiurgos.sh")"
     target="$desktop_dir/Demiurgos.desktop"
+    # Remove the legacy lowercase entry BEFORE writing the new one (the write
+    # below is a redirect; on a case-insensitive FS it would reuse the legacy
+    # file's lowercase name and the cleanup would delete the fresh entry).
+    remove_legacy_desktop_entry "$desktop_dir"
     sed -e "s|@PROJECT_ROOT@|$app_root|g" -e "s|@LAUNCHER_ENTRY@|$entry|g" \
         "$template" > "$target" 2>/dev/null \
         || { warn "cannot write the desktop icon; skipped"; return 0; }
