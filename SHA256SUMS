@@ -186,6 +186,9 @@ b58ec8acf8fd5c9f74a3703944e74fcd9c79f8cd34df8b9c1144dd7c24f68c6b  demiurgos-app-
 3ea33bf40f56fa7ac31e28aa574286cd956155a0b845e3816e8f6e474c05a229  demiurgos-app-0.25.7-linux-aarch64.tar.gz
 9f716f7725d5d80438361d1ccae1cc2f6704d794abe18548e724c0b5a8ad384d  demiurgos-app-0.25.7-linux-x86_64.tar.gz
 ff1ba3882c2c14346776769ef93c4ab3eadb5945add3ad48a31b5b985bef7f7a  demiurgos-app-0.25.7-windows-amd64.zip
+3bde21599e5dfe7b033b556efdf1703eeaa180311d11b44bbcf63e01062e522e  demiurgos-app-0.25.8-linux-aarch64.tar.gz
+1e59ba5eb195851333bb0a4234393133339ceadac6da5ef112e6c3034fe9a648  demiurgos-app-0.25.8-linux-x86_64.tar.gz
+59c08fd52f6e2beb0542f51a6bb5c1c3993e2d8f5d9a2d7039daff565bf341e1  demiurgos-app-0.25.8-windows-amd64.zip
 ebe41d0850338437d106b839bc6441383379711ceccbb31d39f54cbda24ecc65  demiurgos-app-0.3.0-linux-aarch64.tar.gz
 1ee11b229072c394f2559a4033a43cb6e6bb2a2ff8fe7ee2779981a98d8ed6ae  demiurgos-app-0.3.0-linux-x86_64.tar.gz
 efc603dd6d83688171bb947a7a96132c170d0c231dc088d1582c1efbbf222995  demiurgos-app-0.3.0-macos-arm64.tar.gz
@@ -285,4 +288,4 @@ f1639637cfebc9299e25fe22f5dadd53e2a0a20963f75a5961baad5d3a730f7f  scripts/provis
 3cf910468c37c709580d83d19b7b55352cfe05d6e1cc038718698410b6b8c6f0  uv/uv-aarch64-unknown-linux-gnu-0.5.24.tar.gz
 bd3fedeee0da543d7ac0a530328b3880bc83c1b332b3996f0da691f83423e813  uv/uv-x86_64-pc-windows-msvc-0.5.24.zip
 a0eb614f7fc38a6e14ef1c4819f1f187591db8e0d3c4218dae38b1bd663a00e2  uv/uv-x86_64-unknown-linux-gnu-0.5.24.tar.gz
-1a052982b210c4e20975e9cd0b5076d174df1b2383877ea5759f451cc808efa1  version.json
+34d7662eacee509079edcb57befa559b91e7df254ef11aa58cc84b6fbaf10127  version.json
