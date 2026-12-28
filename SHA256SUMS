@@ -180,6 +180,9 @@ b1e17aff1b716f0565844adc426d46e1d7003687bddc8cb4ff0fb242d92249e3  demiurgos-app-
 e9ec2197c8dc9fd78d5f70f022eabfdfe87655aeaaa1cef10c6a5b800d03e1bc  demiurgos-app-0.25.5-linux-aarch64.tar.gz
 949910ea667700786158801700d978f1653adae38206dc2c35105878394ad395  demiurgos-app-0.25.5-linux-x86_64.tar.gz
 674186a330cd2760df6eced589d98e033d706d9da4c7e06cd963803e93169f55  demiurgos-app-0.25.5-windows-amd64.zip
+fc8e343df285bd87542791259e4dff82f9f856259f735c9c31ac726aac0249bb  demiurgos-app-0.25.6-linux-aarch64.tar.gz
+b58ec8acf8fd5c9f74a3703944e74fcd9c79f8cd34df8b9c1144dd7c24f68c6b  demiurgos-app-0.25.6-linux-x86_64.tar.gz
+1a765b8ad5f597b45f24108f3c606a0da9cc2c167fad93e9be2de351f909af9c  demiurgos-app-0.25.6-windows-amd64.zip
 ebe41d0850338437d106b839bc6441383379711ceccbb31d39f54cbda24ecc65  demiurgos-app-0.3.0-linux-aarch64.tar.gz
 1ee11b229072c394f2559a4033a43cb6e6bb2a2ff8fe7ee2779981a98d8ed6ae  demiurgos-app-0.3.0-linux-x86_64.tar.gz
 efc603dd6d83688171bb947a7a96132c170d0c231dc088d1582c1efbbf222995  demiurgos-app-0.3.0-macos-arm64.tar.gz
@@ -268,8 +271,8 @@ f1f9a8a75f8872598391912c4e2afc3550e2a9c10511d0ff5c4f78b7cb463c4d  hermes-runtime
 f9ca0e36729e4e5e4907447363e3e7cd8f4d914fbf2aaf72b80c55b0b2bf8882  install.cmd
 6ee3fa3980e6643903eac7d281d61e2e1e21788070153f760de3b162b6a7d089  install.ps1
 eb4d9bddde5c0d88afb91734754bde65f771610c631e4d2bb44ae86dfd8845a4  install.sh
-344b72c9e61cd09a408ca4c6c19775fc28b595f1e90ba3d8bd0a82d92ab94d02  scripts/install-demiurgos.ps1
-881e810c8acc981548d8c859ac11aebb00d3c9ae66d36cefa7c582a2d873bd13  scripts/install-demiurgos.sh
+051bc64a425d4620219ec4e47421a2a005d1ee87e5d7af05f949332611ccb46e  scripts/install-demiurgos.ps1
+66489def717a66b1c546e53a53e03113c39ddd132cd975562cb90ce89f88b6fd  scripts/install-demiurgos.sh
 29126c8c4715a611e3bc7b8f31cc0428b724ee9130396742424804e02199487e  scripts/lib/verify_checksum.ps1
 cb987293e934d3ce8f709f787158313f5007ec7696e6d502c8c2df04fa839038  scripts/lib/verify_checksum.sh
 0b84444eea00df946efb73e84c35afcbf765333b653645fc7640bf295f832cb7  scripts/provision-hermes.ps1
@@ -279,4 +282,4 @@ f1639637cfebc9299e25fe22f5dadd53e2a0a20963f75a5961baad5d3a730f7f  scripts/provis
 3cf910468c37c709580d83d19b7b55352cfe05d6e1cc038718698410b6b8c6f0  uv/uv-aarch64-unknown-linux-gnu-0.5.24.tar.gz
 bd3fedeee0da543d7ac0a530328b3880bc83c1b332b3996f0da691f83423e813  uv/uv-x86_64-pc-windows-msvc-0.5.24.zip
 a0eb614f7fc38a6e14ef1c4819f1f187591db8e0d3c4218dae38b1bd663a00e2  uv/uv-x86_64-unknown-linux-gnu-0.5.24.tar.gz
-112889510f395c97a557e3367e9aee6cf12b777d6e3696b8c2753f3fdbad4651  version.json
+f98866b78a18fb83bcf2b1cce96adc3e443042ec57f8987908ebe145c7f1d208  version.json
