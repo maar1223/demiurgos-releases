@@ -1,30 +1,30 @@
 {
-  "version": "0.26.0",
+  "version": "0.27.0-beta.2",
   "artifacts": {
     "linux-aarch64": {
-      "artifact": "demiurgos-app-0.26.0-linux-aarch64.tar.gz",
+      "artifact": "demiurgos-app-0.27.0-beta.2-linux-aarch64.tar.gz",
       "format": "tar.gz",
-      "sha256": "50e54ccdb406416dd141845eec7c818359ed30d3cd8b0331d23927ec6547b072"
+      "sha256": "eff537a352e9d6beb01bdf908cb4f70c1e7476c07fac4c9603a39841a52062f4"
     },
     "linux-x86_64": {
-      "artifact": "demiurgos-app-0.26.0-linux-x86_64.tar.gz",
+      "artifact": "demiurgos-app-0.27.0-beta.2-linux-x86_64.tar.gz",
       "format": "tar.gz",
-      "sha256": "ee2fef38591074ad580a00007e8e5b9de54a1bd5abdd7720423bd52ff38eb6b8"
+      "sha256": "5052b1cde763252e68885d8b90fd8157936641faa06f8f9a0e0095a45c772c35"
     },
     "windows-amd64": {
-      "sha256": "72bad9fb14ef652953b7f6368212241669d7e7c7bcc82f987e7a1c8dbf1e2c4a",
-      "format": "zip",
-      "artifact": "demiurgos-app-0.26.0-windows-amd64.zip"
+      "sha256": "218efa24e6755028fcfe8361336c0c7845d8bb4205fcb51c8b4aa471193e4a12",
+      "artifact": "demiurgos-app-0.27.0-beta.2-windows-amd64.zip",
+      "format": "zip"
     }
   },
   "floors": {
     "windows": "10/11 x86_64",
     "linux": "glibc >= 2.28 (x86_64 / aarch64)"
   },
-  "posix": "demiurgos-app-0.26.0-linux-x86_64.tar.gz",
-  "windows": "demiurgos-app-0.26.0-windows-amd64.zip",
+  "posix": "demiurgos-app-0.27.0-beta.2-linux-x86_64.tar.gz",
+  "windows": "demiurgos-app-0.27.0-beta.2-windows-amd64.zip",
   "sha256": {
-    "posix": "ee2fef38591074ad580a00007e8e5b9de54a1bd5abdd7720423bd52ff38eb6b8",
-    "windows": "72bad9fb14ef652953b7f6368212241669d7e7c7bcc82f987e7a1c8dbf1e2c4a"
+    "posix": "5052b1cde763252e68885d8b90fd8157936641faa06f8f9a0e0095a45c772c35",
+    "windows": "218efa24e6755028fcfe8361336c0c7845d8bb4205fcb51c8b4aa471193e4a12"
   }
 }
